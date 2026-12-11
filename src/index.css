@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-pcb-dark: #0D1814;
+  --color-pcb-mid: #13241E;
+  --color-pcb-surface: #1A3028;
+  --color-pcb-border: #28463B;
+  --color-gold: #C6923A;
+  --color-gold-bright: #E2B35B;
+  --color-gold-dark: #8C5E14;
+  --color-emerald-trace: #107C56;
+  --color-emerald-bright: #1EC48A;
+  --color-paper: #F8F9FA;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-hairline: #E2E6EC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    direction: rtl;
+    scroll-padding-top: 5.25rem;
+  }
+
+  body {
+    background-color: #F8F9FA;
+    color: #0F172A;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+/* Subtle engineering drafting paper micro-grid */
+.bg-engineering-grid {
+  background-color: #F8F9FA;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* PCB solder mask subtle grid */
+.bg-pcb-grid {
+  background-color: #0C1713;
+  background-image:
+    radial-gradient(rgba(212, 160, 72, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(30, 196, 138, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 196, 138, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+}
+
+/* Technical Latin inline tokens inside Arabic prose */
+.tech-token {
+  font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Animated signal bus flow along SVG paths */
+@keyframes busFlow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes busFlowReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 48;
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-bus-flow {
+  stroke-dasharray: 8 8;
+  animation: busFlow 1.15s linear infinite;
+}
+
+.animate-bus-flow-slow {
+  stroke-dasharray: 10 14;
+  animation: busFlow 2.1s linear infinite;
+}
+
+.animate-bus-flow-reverse {
+  stroke-dasharray: 8 8;
+  animation: busFlowReverse 1.3s linear infinite;
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F4F8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Drawer subtle entrance */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideIn 0.24s ease-out forwards;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth HDD Platter rotation */
+@keyframes platterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-platter-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: platterSpin 4.2s linear infinite;
+}
+
+.animate-platter-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: platterSpin 2.1s linear infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-bus-flow,
+  .animate-bus-flow-slow,
+  .animate-bus-flow-reverse,
+  .animate-node-pulse,
+  .animate-platter-slow,
+  .animate-platter-fast {
+    animation: none;
+  }
+}
