@@ -37,6 +37,7 @@ import {
 } from '../data/biosBootData';
 import { BOOT_SEQUENCE_STEPS } from '../data/simulatorData';
 import { GLOSSARY_TERMS, DDR_COMPARISON, FORM_FACTORS } from '../data/learningData';
+import { COMPONENT_GALLERY_ITEMS } from '../data/componentGalleryData';
 
 export interface KnowledgeDoc {
   id: string;
@@ -698,6 +699,22 @@ function buildKnowledgeBase(): KnowledgeDoc[] {
       sectionHref: '#quiz-glossary',
       keywords: [g.term, g.fullName, g.arabicName, g.category, g.definition],
       answer: `${g.fullName}: ${g.definition}`,
+    });
+  });
+
+  // 11. Index Component Gallery (73 real hardware & schematic photos)
+  COMPONENT_GALLERY_ITEMS.forEach((img) => {
+    docs.push({
+      id: img.id,
+      title: img.titleAr,
+      sectionLabel: `صور المكونات (${img.categoryLabel})`,
+      sectionHref: '#component-gallery',
+      keywords: [img.titleAr, img.modelEn, img.categoryLabel, ...img.visibleMarks],
+      answer: `${img.modelEn} — ${img.whatItIs}`,
+      bullets: [
+        `العلامات الظاهرة: ${img.visibleMarks.join(' • ')}`,
+        `نصيحة الصيانة: ${img.maintenanceTip}`,
+      ],
     });
   });
 

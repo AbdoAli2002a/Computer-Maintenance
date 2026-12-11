@@ -24,7 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickInspect }) => {
             <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white border border-[#E2E6EC] shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-[#107C56]" />
               <span className="text-[12.5px] font-medium text-[#334155]">
-                دليل هندسي عربي تفاعلي
+                دليل تعلم مكونات الحاسب
               </span>
               <span className="text-[#CBD5E1]">|</span>
               <span className="tech-token text-[11px] font-medium text-[#8C5E14]">
@@ -33,7 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickInspect }) => {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#0F172A] leading-[1.24] tracking-tight">
-              تشريح{' '}
+              مكونات{' '}
               <span className="relative inline-block text-[#0D1814]">
                 اللوحة الأم
                 <span
@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickInspect }) => {
                   className="absolute inset-x-0 bottom-1 h-2.5 bg-[#C6923A]/22 -z-10 rounded-xs"
                 />
               </span>{' '}
-              ومكونات الحاسب الآلي بدقة هندسية
+              والحاسب الآلي بدقة هندسية
             </h1>
 
             <p className="text-[15.5px] sm:text-[16.5px] text-[#475569] leading-[1.85] max-w-xl">

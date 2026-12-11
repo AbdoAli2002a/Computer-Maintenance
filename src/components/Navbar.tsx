@@ -11,6 +11,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { href: '#motherboard-explorer', label: 'اللوحة الأم' },
   { href: '#pc-components', label: 'المكونات' },
+  { href: '#component-gallery', label: 'صور المكونات' },
   { href: '#ram-guide', label: 'الذاكرة RAM' },
   { href: '#storage-guide', label: 'التخزين' },
   { href: '#psu-guide', label: 'مزود الطاقة' },
@@ -92,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={item.href}
                 href={item.href}
-                className="px-1.5 xl:px-2 py-2 rounded-lg text-[11.5px] xl:text-[12.5px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#0F172A]/[0.04] transition-colors whitespace-nowrap shrink-0"
+                className="px-1 xl:px-1.5 py-2 rounded-lg text-[11px] xl:text-[12px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#0F172A]/[0.04] transition-colors whitespace-nowrap shrink-0"
               >
                 {item.label}
               </a>
@@ -176,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
           <div className="pt-2 mt-2 border-t border-[#E2E6EC] space-y-2 px-3.5 py-1.5">
             <div className="flex items-center justify-between text-[12.5px] text-[#475569]">
-              <span>التقدم في تشريح اللوحة الأم</span>
+              <span>التقدم في مكونات اللوحة الأم</span>
               <span className="font-mono font-semibold text-[#107C56]" dir="ltr">
                 {studiedCount}/{totalParts} ({progressPct}%)
               </span>

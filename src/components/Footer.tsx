@@ -58,6 +58,11 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
+                <a href="#component-gallery" className="text-[#9CB0A7] hover:text-[#E2B35B] transition-colors">
+                  صور المكونات وتصنيفاتها (73 صورة حقيقية)
+                </a>
+              </li>
+              <li>
                 <a href="#ram-guide" className="text-[#9CB0A7] hover:text-[#E2B35B] transition-colors">
                   دليل الذاكرة العشوائية RAM والحسابات والنواقل
                 </a>
@@ -131,8 +136,12 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#7A948A]">
-          <div>
-            © {new Date().getFullYear()} صيانة الحاسب — مرجع تعليمي لهندسة الحاسب الآلي ومكونات اللوحة الأم.
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span>
+              © {new Date().getFullYear()} صيانة الحاسب — مرجع تعليمي لهندسة الحاسب الآلي ومكونات اللوحة الأم.
+            </span>
+            <span className="text-[#3A6353]" aria-hidden="true">|</span>
+            <span className="text-[#E2B35B] font-semibold">اعداد:عبدالرحمن علي</span>
           </div>
           <a
             href="#top"

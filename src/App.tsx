@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MotherboardExplorer } from './components/MotherboardExplorer';
 import { PCComponentsSection } from './components/PCComponentsSection';
+import { ComponentGallerySection } from './components/ComponentGallerySection';
 import { RamGuideSection } from './components/RamGuideSection';
 import { StorageGuideSection } from './components/StorageGuideSection';
 import { PsuGuideSection } from './components/PsuGuideSection';
@@ -144,6 +145,8 @@ export function App() {
           activeModalId={activePCModalId}
           onOpenModal={setActivePCModalId}
         />
+
+        <ComponentGallerySection />
 
         <RamGuideSection />
 
