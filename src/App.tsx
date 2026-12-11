@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
 import { MotherboardExplorer } from './components/MotherboardExplorer';
 import { PCComponentsSection } from './components/PCComponentsSection';
 import { ComponentGallerySection } from './components/ComponentGallerySection';
@@ -83,12 +82,6 @@ export function App() {
     }
   };
 
-  const handleQuickInspect = (partId: string) => {
-    setMoboViewMode('blueprint');
-    handleSelectMoboPart(partId);
-    scrollToElement('motherboard-explorer');
-  };
-
   const handleSearchSelect = (res: {
     type: 'mobo' | 'rear' | 'pc' | 'glossary';
     targetId: string;
@@ -112,7 +105,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#0F172A]">
+    <div id="top" className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#0F172A]">
       <Navbar
         studiedCount={studiedIds.length}
         totalParts={MOTHERBOARD_PARTS.length}
@@ -124,8 +117,6 @@ export function App() {
       />
 
       <main className="flex-1">
-        <HeroSection onQuickInspect={handleQuickInspect} />
-
         <MotherboardExplorer
           selectedPartId={selectedPartId}
           onSelectPart={handleSelectMoboPart}
